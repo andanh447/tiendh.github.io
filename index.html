@@ -202,7 +202,7 @@
         }
 
         /* =====================================================================
-           2. NỀN VŨ TRỤ HỐ ĐEN GARGANTUA & QUẢ CẦU QUAY 4K HDR VÔ HẠN FPS
+           2. NỀN VŨ TRỤ HỐ ĐEN GARGANTUA & QUẢ CẦU HÀNH TINH 4K HDR VÔ HẠN FPS
         ====================================================================== */
         #gargantua-hdr-canvas {
             position: fixed;
@@ -606,7 +606,7 @@
 
             <div class="relative z-10 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] sm:text-xs font-bold tracking-[0.24em] text-white/85 uppercase mb-4">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                HỆ THỐNG 4K HDR • ÂM THANH VÒM
+                HỆ THỐNG 4K HDR • AUTO 24/24
             </div>
 
             <h1 class="relative z-10 rgb-welcome-hero font-black text-2xl sm:text-4xl md:text-5xl tracking-wider uppercase mb-3">
@@ -614,7 +614,7 @@
             </h1>
 
             <p class="relative z-10 text-xs sm:text-sm text-white/75 max-w-md mx-auto leading-relaxed mb-7">
-                Chạm nút bên dưới để kích hoạt màn khai hỏa <span class="text-amber-300 font-bold">AK-47 7.62mm</span> vỡ kính, mở khóa không gian <span class="text-white font-semibold">Hố Đen Gargantua 4K HDR</span> và bật nhạc Remix 24/7.
+                Chạm nút bên dưới để kích hoạt màn khai hỏa <span class="text-amber-300 font-bold">AK-47 7.62mm</span> vỡ kính, mở khóa không gian <span class="text-white font-semibold">Hố Đen Gargantua 4K HDR</span> và bật nhạc Remix tự động 24/24.
             </p>
 
             <div class="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
@@ -635,14 +635,12 @@
         </div>
     </section>
 
-    <!-- NGUỒN PHÁT NHẠC CỐ ĐỊNH TỪ VIDEO & MP3 REMIX 24/7 -->
-    <video id="bgMusicVideo" src="video_1.mp4" loop playsinline preload="metadata" class="hidden">
-        <source src="video_1.mp4" type="video/mp4">
-        <source src="1335B87C-46BF-4502-8FF2-DAD439F15788_Nếu Em Còn Tồn Tại x Cho Anh Quay Về REMIX - Bản Chuẩn Tiktok 2026 - NgBao Music (720p, h264).mp4" type="video/mp4">
-        <source src="AE679F48-B144-44FE-833C-267FAC7D8C36_Ne%CC%82%CC%81u%20Em%20Co%CC%80n%20To%CC%82%CC%80n%20Ta%CC%A3i%20x%20Cho%20Anh%20Quay%20Ve%CC%82%CC%80%20REMIX%20-%20Ba%CC%89n%20Chua%CC%82%CC%89n%20Tiktok%202026%20-%20NgBao%20Music%20(720p,%20h264).mp4" type="video/mp4">
-        <source src="Nếu Em Còn Tồn Tại x Cho Anh Quay Về REMIX - Bản Chuẩn Tiktok 2026 - NgBao Music.mp3" type="audio/mpeg">
-    </video>
-    <input id="media-file-picker" type="file" accept="video/*,audio/*" class="hidden" />
+    <!-- NGUỒN PHÁT NHẠC MP3 GỐC DUY NHẤT 24/24 & NHẬP FILE .MP3 TRỰC TIẾP -->
+    <audio id="bgMusicAudio" loop preload="auto" playsinline class="hidden">
+        <source src="Nếu Em Còn Tồn Tại x Cho Anh Quay Về REMIX - Bản Chuẩn Tiktok 2026_3.mp3" type="audio/mpeg">
+        <source src="Ne%CC%82%CC%81u%20Em%20Co%CC%80n%20To%CC%82%CC%80n%20Ta%CC%A3i%20x%20Cho%20Anh%20Quay%20Ve%CC%82%CC%80%20REMIX%20-%20Ba%CC%89n%20Chua%CC%82%CC%89n%20Tiktok%202026_3.mp3" type="audio/mpeg">
+    </audio>
+    <input id="mp3-file-picker" type="file" accept=".mp3,audio/mpeg,audio/*" class="hidden" />
 
     <!-- =====================================================================
          LỚP HIỆU ỨNG AK-47 BẮN NỨT KÍNH & VĂNG VỎ ĐẠN ĐỒNG
@@ -794,7 +792,7 @@
             </div>
         </button>
 
-        <!-- Ô MUSIC cố định bật tắt thoải mái 24/7 -->
+        <!-- Ô MUSIC cố định bật tắt thoải mái 24/24 & nhập file .mp3 -->
         <div id="btn-music-box" role="button" tabindex="0" aria-label="Bật hoặc tắt nhạc cố định"
             class="luminous-pill-btn">
             <div class="pill-core !py-1.5 !px-3 gap-2.5">
@@ -810,20 +808,21 @@
                         <span class="font-display text-[11px] font-bold tracking-[0.16em] text-white uppercase">
                             MUSIC
                         </span>
-                        <span id="music-status-badge" class="px-1.5 py-0.2 rounded text-[9px] font-black tracking-wider uppercase bg-white/15 text-white/70">
-                            OFF
+                        <span id="music-status-badge" class="px-1.5 py-0.2 rounded text-[9px] font-black tracking-wider uppercase bg-white text-black">
+                            AUTO 24/24
                         </span>
                     </div>
                     <span id="music-track-title" class="text-[10px] font-medium text-white/75 truncate">
-                        NECTT x CAQV Remix - NgBao Music
+                        Nếu Em Còn Tồn Tại x Cho Anh Quay Về REMIX - Bản Chuẩn Tiktok 2026_3.mp3
                     </span>
                 </div>
 
-                <button id="btn-load-media" type="button" title="Chọn file video/nhạc từ máy"
-                    class="ml-0.5 p-1.5 rounded-lg bg-white/10 hover:bg-white hover:text-black text-white/85 transition-colors cursor-pointer shrink-0">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <button id="btn-load-mp3" type="button" title="Nhập file nhạc đuôi .mp3 từ máy (hoặc kéo thả file .mp3 vào đây)"
+                    class="ml-0.5 px-2 py-1 rounded-lg bg-white/15 hover:bg-white hover:text-black text-white text-[9px] sm:text-[10px] font-extrabold tracking-wider uppercase border border-white/25 transition-colors cursor-pointer shrink-0 flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v11m0-11l-4 4m4-4l4 4"/>
                     </svg>
+                    <span>.MP3</span>
                 </button>
             </div>
         </div>
@@ -856,6 +855,23 @@
                     <button id="btn-drawer-ak47" type="button" title="Bắn AK-47 nứt kính"
                         class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase text-amber-300 hover:text-white bg-red-500/20 hover:bg-red-500/40 border border-red-400/35 transition-colors cursor-pointer">
                         AK-47 BẮN
+                    </button>
+                </div>
+
+                <!-- KHUNG NHẬP & KÉO THẢ FILE NHẠC .MP3 TRỰC TIẾP TRONG NGĂN KÉO -->
+                <div id="drawer-mp3-dropzone"
+                     class="relative z-10 mb-3 p-2.5 rounded-xl bg-white/[0.06] border border-dashed border-white/25 hover:border-white/60 transition-colors flex items-center justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                        <span class="block text-[9px] font-extrabold tracking-[0.18em] text-emerald-300 uppercase">
+                            TRÌNH PHÁT MP3 AUTO 24/24
+                        </span>
+                        <span id="drawer-mp3-name" class="block text-[11px] font-semibold text-white/85 truncate">
+                            Nếu Em Còn Tồn Tại x Cho Anh Quay Về REMIX - Bản Chuẩn Tiktok 2026_3.mp3
+                        </span>
+                    </div>
+                    <button id="btn-drawer-import-mp3" type="button"
+                        class="px-2.5 py-1.5 rounded-lg bg-white text-black hover:bg-white/90 text-[10px] font-extrabold tracking-wider uppercase shadow-[0_0_16px_rgba(255,255,255,0.45)] transition-transform active:scale-95 cursor-pointer shrink-0">
+                        NHẬP .MP3
                     </button>
                 </div>
 
@@ -995,97 +1011,132 @@
                 isMobile,
                 maxDpr: isHighEnd ? Math.min(window.devicePixelRatio || 1, 2.25) : (isMidMobile ? Math.min(window.devicePixelRatio || 1, 2) : Math.min(window.devicePixelRatio || 1, 1.75)),
                 starCount: isHighEnd ? 280 : (isMidMobile ? 190 : 145),
-                plasmaCount: isHighEnd ? 210 : (isMidMobile ? 150 : 115),
-                dustCount: isHighEnd ? 72 : 48
+                plasmaCount: isHighEnd ? 210 : (isMidMobile ? 150 : 115)
             };
         })();
 
         /**
          * =====================================================================
-         * 1. BỘ TỔNG HỢP ÂM THANH (AK-47 + KÍNH VỠ GIÒN TAN & MUSIC REMIX 24/7)
+         * 1. BỘ TỔNG HỢP ÂM THANH (AK-47 + KÍNH VỠ GIÒN TAN & PHÁT MP3 AUTO 24/24)
+         * Không sử dụng bất kỳ bộ phát nhạc tổng hợp thay thế nào để tránh nhầm bài.
          * =====================================================================
          */
         class ManualTacticalAudioEngine {
             constructor() {
-                this.mediaEl = document.getElementById('bgMusicVideo');
+                this.mediaEl = document.getElementById('bgMusicAudio');
                 this.ctx = null;
                 this.masterGain = null;
                 this.sfxGain = null;
-                this.synthMusicGain = null;
 
+                this.auto247Enabled = true;
                 this.isMusicPlaying = false;
-                this.useFallbackSynth = false;
-                this.synthTimer = null;
-                this.stepIndex = 0;
+                this.mediaLoadFailed = false;
                 this.noiseBuffer = null;
                 this.onStateChange = null;
+                this.onMediaMissing = null;
                 this.hasCustomLoadedFile = false;
+                this.currentBlobUrl = null;
+                this.watchdogTimer = null;
 
                 this.bindMediaEvents();
+                this.startAuto247Watchdog();
             }
 
             ensureContext() {
-                if (!this.ctx) {
-                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    if (!AudioCtx) return null;
-                    this.ctx = new AudioCtx();
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (!AudioCtx) return null;
+                        this.ctx = new AudioCtx();
 
-                    this.masterGain = this.ctx.createGain();
-                    this.masterGain.gain.value = 0.95;
-                    this.masterGain.connect(this.ctx.destination);
+                        this.masterGain = this.ctx.createGain();
+                        this.masterGain.gain.value = 0.95;
+                        this.masterGain.connect(this.ctx.destination);
 
-                    this.sfxGain = this.ctx.createGain();
-                    this.sfxGain.gain.value = 1.0;
-                    this.sfxGain.connect(this.masterGain);
+                        this.sfxGain = this.ctx.createGain();
+                        this.sfxGain.gain.value = 1.0;
+                        this.sfxGain.connect(this.masterGain);
 
-                    this.synthMusicGain = this.ctx.createGain();
-                    this.synthMusicGain.gain.value = 0.65;
-                    this.synthMusicGain.connect(this.masterGain);
-
-                    const sampleRate = this.ctx.sampleRate;
-                    const length = Math.floor(sampleRate * 2.5);
-                    this.noiseBuffer = this.ctx.createBuffer(1, length, sampleRate);
-                    const data = this.noiseBuffer.getChannelData(0);
-                    for (let i = 0; i < length; i++) {
-                        data[i] = Math.random() * 2 - 1;
+                        const sampleRate = this.ctx.sampleRate;
+                        const length = Math.floor(sampleRate * 2.5);
+                        this.noiseBuffer = this.ctx.createBuffer(1, length, sampleRate);
+                        const data = this.noiseBuffer.getChannelData(0);
+                        for (let i = 0; i < length; i++) {
+                            data[i] = Math.random() * 2 - 1;
+                        }
                     }
-                }
-                if (this.ctx.state === 'suspended') {
-                    this.ctx.resume().catch(() => {});
+                    if (this.ctx.state === 'suspended') {
+                        this.ctx.resume().catch(() => {});
+                    }
+                } catch (err) {
+                    return null;
                 }
                 return this.ctx;
             }
 
             bindMediaEvents() {
                 if (!this.mediaEl) return;
+                this.mediaEl.loop = true;
                 this.mediaEl.volume = 1.0;
 
-                const onMediaError = () => {
+                const markMissing = () => {
                     if (!this.hasCustomLoadedFile) {
-                        this.useFallbackSynth = true;
-                        if (this.isMusicPlaying && !this.synthTimer) {
-                            this.startSynthLoop();
-                        }
+                        this.mediaLoadFailed = true;
+                        this.isMusicPlaying = false;
+                        if (this.onStateChange) this.onStateChange(false);
+                        if (this.onMediaMissing) this.onMediaMissing();
                     }
                 };
 
-                this.mediaEl.addEventListener('error', onMediaError);
+                this.mediaEl.addEventListener('error', markMissing);
+                this.mediaEl.addEventListener('playing', () => {
+                    this.mediaLoadFailed = false;
+                    this.isMusicPlaying = true;
+                    if (this.onStateChange) this.onStateChange(true);
+                });
+                this.mediaEl.addEventListener('pause', () => {
+                    this.isMusicPlaying = false;
+                    if (this.onStateChange) this.onStateChange(false);
+                });
+                this.mediaEl.addEventListener('ended', () => {
+                    if (this.auto247Enabled && this.mediaEl) {
+                        this.mediaEl.currentTime = 0;
+                        this.mediaEl.play().catch(() => {});
+                    }
+                });
+
                 const sources = this.mediaEl.querySelectorAll('source');
                 let failedCount = 0;
                 sources.forEach((srcEl) => {
                     srcEl.addEventListener('error', () => {
                         failedCount++;
                         if (failedCount >= sources.length) {
-                            onMediaError();
+                            markMissing();
                         }
                     });
                 });
             }
 
-            // Chuông vũ trụ nhẹ khi chạm tạo sóng xung kích
+            startAuto247Watchdog() {
+                if (this.watchdogTimer) clearInterval(this.watchdogTimer);
+                this.watchdogTimer = setInterval(() => {
+                    if (!this.auto247Enabled || !this.mediaEl) return;
+                    if (this.mediaLoadFailed && !this.hasCustomLoadedFile) return;
+                    if (this.mediaEl.paused) {
+                        this.mediaEl.loop = true;
+                        this.mediaEl.muted = false;
+                        this.mediaEl.volume = 1.0;
+                        this.mediaEl.play().then(() => {
+                            this.isMusicPlaying = true;
+                            if (this.onStateChange) this.onStateChange(true);
+                        }).catch(() => {});
+                    }
+                }, 2200);
+            }
+
             playCosmicChime() {
                 const ctx = this.ensureContext();
-                if (!ctx) return;
+                if (!ctx || !this.noiseBuffer) return;
                 const now = ctx.currentTime;
                 const notes = [523.25, 659.25, 783.99, 1046.5];
                 const freq = notes[Math.floor(Math.random() * notes.length)];
@@ -1106,10 +1157,9 @@
                 osc.stop(now + 0.52);
             }
 
-            // Tiếng lên đạn cơ khí thép AK-47 ("Cạch - Rốp")
             playBoltCockingSound() {
                 const ctx = this.ensureContext();
-                if (!ctx) return;
+                if (!ctx || !this.noiseBuffer) return;
                 const now = ctx.currentTime;
 
                 [0, 0.13].forEach((offset, idx) => {
@@ -1146,10 +1196,9 @@
                 });
             }
 
-            // Tiếng nổ đanh thép AK-47 7.62mm + tiếng kính vỡ giòn tan chân thực
             playAk47ShotAndGlassShatter() {
                 const ctx = this.ensureContext();
-                if (!ctx) return;
+                if (!ctx || !this.noiseBuffer) return;
                 const now = ctx.currentTime;
 
                 const subOsc = ctx.createOscillator();
@@ -1221,121 +1270,50 @@
                 debrisSrc.stop(now + 0.46);
             }
 
-            // Hòa âm Vinahouse Remix 24/7 dự phòng khi môi trường preview chưa có file media cục bộ
-            startSynthLoop() {
-                const ctx = this.ensureContext();
-                if (!ctx || this.synthTimer) return;
-
-                const melodyNotes = [
-                    329.63, 392.00, 493.88, 587.33,
-                    659.25, 587.33, 493.88, 392.00,
-                    293.66, 369.99, 440.00, 587.33,
-                    493.88, 440.00, 392.00, 329.63
-                ];
-                const bassNotes = [82.41, 82.41, 73.42, 73.42, 65.41, 65.41, 73.42, 82.41];
-
-                this.synthTimer = setInterval(() => {
-                    if (!this.isMusicPlaying || !this.ctx) return;
-                    const now = this.ctx.currentTime;
-                    const idx = this.stepIndex % melodyNotes.length;
-
-                    if (this.stepIndex % 2 === 0) {
-                        const kickOsc = this.ctx.createOscillator();
-                        const kickGain = this.ctx.createGain();
-                        kickOsc.type = 'sine';
-                        kickOsc.frequency.setValueAtTime(132, now);
-                        kickOsc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
-
-                        kickGain.gain.setValueAtTime(0.45, now);
-                        kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-
-                        kickOsc.connect(kickGain);
-                        kickGain.connect(this.synthMusicGain);
-                        kickOsc.start(now);
-                        kickOsc.stop(now + 0.19);
-                    }
-
-                    const leadOsc = this.ctx.createOscillator();
-                    const leadFilter = this.ctx.createBiquadFilter();
-                    const leadGain = this.ctx.createGain();
-
-                    leadOsc.type = 'triangle';
-                    leadOsc.frequency.setValueAtTime(melodyNotes[idx], now);
-
-                    leadFilter.type = 'lowpass';
-                    leadFilter.frequency.setValueAtTime(1950, now);
-
-                    leadGain.gain.setValueAtTime(0.001, now);
-                    leadGain.gain.linearRampToValueAtTime(0.18, now + 0.015);
-                    leadGain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
-
-                    leadOsc.connect(leadFilter);
-                    leadFilter.connect(leadGain);
-                    leadGain.connect(this.synthMusicGain);
-                    leadOsc.start(now);
-                    leadOsc.stop(now + 0.22);
-
-                    const bassFreq = bassNotes[Math.floor(this.stepIndex / 2) % bassNotes.length];
-                    const bassOsc = this.ctx.createOscillator();
-                    const bassGain = this.ctx.createGain();
-                    bassOsc.type = 'sine';
-                    bassOsc.frequency.setValueAtTime(bassFreq, now);
-                    bassGain.gain.setValueAtTime(0.22, now);
-                    bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
-
-                    bassOsc.connect(bassGain);
-                    bassGain.connect(this.synthMusicGain);
-                    bassOsc.start(now);
-                    bassOsc.stop(now + 0.22);
-
-                    this.stepIndex++;
-                }, 220);
-            }
-
-            stopSynthLoop() {
-                if (this.synthTimer) {
-                    clearInterval(this.synthTimer);
-                    this.synthTimer = null;
-                }
-            }
-
-            startMusic247(onStateChange) {
+            startMusic247(onStateChange, onMediaMissing) {
                 if (onStateChange) this.onStateChange = onStateChange;
-                this.ensureContext();
-                this.isMusicPlaying = true;
-                if (this.onStateChange) this.onStateChange(true);
+                if (onMediaMissing) this.onMediaMissing = onMediaMissing;
+                if (!this.mediaEl) return;
 
-                if (this.useFallbackSynth) {
-                    this.startSynthLoop();
+                this.auto247Enabled = true;
+                this.mediaEl.loop = true;
+
+                if (this.mediaLoadFailed && !this.hasCustomLoadedFile) {
+                    this.isMusicPlaying = false;
+                    if (this.onStateChange) this.onStateChange(false);
+                    if (this.onMediaMissing) this.onMediaMissing();
                     return;
                 }
 
-                if (this.mediaEl) {
-                    this.mediaEl.muted = false;
-                    this.mediaEl.volume = 1.0;
-                    const p = this.mediaEl.play();
-                    if (p !== undefined) {
-                        p.then(() => {
-                            this.stopSynthLoop();
-                        }).catch(() => {
-                            this.useFallbackSynth = true;
-                            if (this.isMusicPlaying && !this.synthTimer) {
-                                this.startSynthLoop();
-                            }
-                        });
-                    }
+                this.mediaEl.muted = false;
+                this.mediaEl.volume = 1.0;
+                const p = this.mediaEl.play();
+                if (p !== undefined) {
+                    p.then(() => {
+                        this.mediaLoadFailed = false;
+                        this.isMusicPlaying = true;
+                        if (this.onStateChange) this.onStateChange(true);
+                    }).catch(() => {
+                        this.mediaLoadFailed = true;
+                        this.isMusicPlaying = false;
+                        if (this.onStateChange) this.onStateChange(false);
+                        if (this.onMediaMissing) this.onMediaMissing();
+                    });
                 }
             }
 
-            loadCustomMediaFile(file, onLoaded) {
+            loadCustomMp3File(file, onLoaded) {
                 if (!file || !this.mediaEl) return;
-                this.ensureContext();
-                this.stopSynthLoop();
-                this.useFallbackSynth = false;
+                this.auto247Enabled = true;
+                this.mediaLoadFailed = false;
                 this.hasCustomLoadedFile = true;
 
-                const blobUrl = URL.createObjectURL(file);
-                this.mediaEl.src = blobUrl;
+                if (this.currentBlobUrl) {
+                    URL.revokeObjectURL(this.currentBlobUrl);
+                }
+                this.currentBlobUrl = URL.createObjectURL(file);
+                this.mediaEl.src = this.currentBlobUrl;
+                this.mediaEl.loop = true;
                 this.mediaEl.load();
                 this.mediaEl.muted = false;
                 this.mediaEl.volume = 1.0;
@@ -1347,20 +1325,22 @@
             }
 
             stopMusic247() {
+                this.auto247Enabled = false;
                 this.isMusicPlaying = false;
                 if (this.mediaEl && !this.mediaEl.paused) {
                     this.mediaEl.pause();
                 }
-                this.stopSynthLoop();
                 if (this.onStateChange) this.onStateChange(false);
             }
 
-            toggleMusic247(onStateChange) {
+            toggleMusic247(onStateChange, onMediaMissing) {
                 if (onStateChange) this.onStateChange = onStateChange;
+                if (onMediaMissing) this.onMediaMissing = onMediaMissing;
                 if (this.isMusicPlaying) {
                     this.stopMusic247();
                 } else {
-                    this.startMusic247(onStateChange);
+                    this.mediaLoadFailed = false;
+                    this.startMusic247(onStateChange, onMediaMissing);
                 }
             }
         }
@@ -1389,6 +1369,7 @@
                 this.isOpen = false;
                 this.rafId = null;
                 this.autoCloseTimer = null;
+                this.onFinishedCallback = null;
                 this.lastTs = performance.now();
 
                 this.resize();
@@ -1445,7 +1426,6 @@
                 const rings = [24 + Math.random() * 12, 54 + Math.random() * 18, 92 + Math.random() * 26];
                 this.cracks.push({ x, y, branches, rings, alpha: 1 });
 
-                // Sinh mảnh thủy tinh văng tung tóe
                 for (let i = 0; i < 24; i++) {
                     const a = Math.random() * Math.PI * 2;
                     const spd = 3.2 + Math.random() * 11;
@@ -1461,7 +1441,6 @@
                     });
                 }
 
-                // Sinh tia lửa đạn văng rực sáng
                 for (let i = 0; i < 20; i++) {
                     const a = Math.random() * Math.PI * 2;
                     const spd = 4.5 + Math.random() * 13;
@@ -1475,7 +1454,6 @@
                     });
                 }
 
-                // Văng vỏ đạn đồng 7.62mm từ khe thoát đạn
                 const rect = this.rifleWrap.getBoundingClientRect();
                 const ejectX = rect.width ? rect.left + rect.width * 0.42 : this.w * 0.44;
                 const ejectY = rect.height ? rect.top + rect.height * 0.44 : this.h * 0.44;
@@ -1517,7 +1495,7 @@
                 if (this.autoCloseTimer) clearTimeout(this.autoCloseTimer);
                 this.autoCloseTimer = setTimeout(() => {
                     this.close();
-                }, 4000);
+                }, 3600);
             }
 
             triggerManualBurst(onFinished) {
@@ -1570,7 +1548,6 @@
                 const ctx = this.ctx;
                 ctx.clearRect(0, 0, this.w, this.h);
 
-                // Vẽ vết nứt mạng nhện trên kính
                 for (let c = 0; c < this.cracks.length; c++) {
                     const crack = this.cracks[c];
 
@@ -1616,7 +1593,6 @@
                     ctx.restore();
                 }
 
-                // Vẽ vỏ đạn đồng văng xoay
                 for (let i = this.shells.length - 1; i >= 0; i--) {
                     const sh = this.shells[i];
                     sh.x += sh.vx * dt;
@@ -1641,7 +1617,6 @@
                     ctx.restore();
                 }
 
-                // Mảnh thủy tinh rơi
                 for (let i = this.shards.length - 1; i >= 0; i--) {
                     const s = this.shards[i];
                     s.x += s.vx * dt;
@@ -1671,7 +1646,6 @@
                     ctx.restore();
                 }
 
-                // Tia lửa đạn
                 for (let i = this.sparks.length - 1; i >= 0; i--) {
                     const sp = this.sparks[i];
                     sp.x += sp.vx * dt;
@@ -1736,7 +1710,6 @@
 
                 this.stars = [];
                 this.plasmaParticles = [];
-                this.dustParticles = [];
                 this.shockwaves = [];
                 this.touchBursts = [];
 
@@ -1778,15 +1751,6 @@
                     speed: (0.008 + Math.random() * 0.016),
                     size: 1.1 + Math.random() * 2.3,
                     brightness: 0.45 + Math.random() * 0.55
-                }));
-
-                this.dustParticles = Array.from({ length: DeviceProfile.dustCount }, () => ({
-                    x: Math.random() * this.w,
-                    y: Math.random() * this.h,
-                    vx: (Math.random() - 0.5) * 0.35,
-                    vy: (Math.random() - 0.5) * 0.35,
-                    size: 1 + Math.random() * 1.8,
-                    alpha: 0.2 + Math.random() * 0.45
                 }));
             }
 
@@ -1857,7 +1821,6 @@
                 this.time += dt;
                 const ctx = this.ctx;
 
-                // Nền không gian sâu 4K HDR
                 const bgGrad = ctx.createRadialGradient(this.bhX, this.bhY, this.bhRadius * 0.4, this.w * 0.5, this.h * 0.5, Math.max(this.w, this.h) * 0.95);
                 bgGrad.addColorStop(0, '#0c0f18');
                 bgGrad.addColorStop(0.42, '#05060b');
@@ -1875,7 +1838,6 @@
                     this.holdPower = Math.max(0, this.holdPower - 0.04 * dt);
                 }
 
-                // Quán tính xoay đĩa bồi tụ & hành tinh
                 this.diskVelocity += (0.0045 - this.diskVelocity) * (0.03 * dt);
                 this.diskAngle += this.diskVelocity * dt * (1 + this.holdPower * 2.2);
                 this.planetSpin += (0.006 + Math.abs(this.diskVelocity) * 0.5) * dt;
@@ -1883,7 +1845,6 @@
                 const parallaxX = (this.smoothPointer.nx - 0.5) * 34;
                 const parallaxY = (this.smoothPointer.ny - 0.5) * 26;
 
-                // 1. Vẽ trường sao parallax & hút trọng lực khi nhấn giữ
                 for (let i = 0; i < this.stars.length; i++) {
                     const st = this.stars[i];
                     let sx = (st.x - parallaxX * st.depth + this.w) % this.w;
@@ -1907,7 +1868,6 @@
                     ctx.fill();
                 }
 
-                // 2. Vẽ Quả Cầu Hành Tinh 3D ở góc trên bên phải
                 const px = this.planetX - parallaxX * 0.55;
                 const py = this.planetY - parallaxY * 0.55;
                 const pr = this.planetRadius;
@@ -1934,7 +1894,6 @@
                 ctx.fillStyle = sphereGrad;
                 ctx.fillRect(px - pr, py - pr, pr * 2, pr * 2);
 
-                // Các dải mây & địa hình xoay quanh quả cầu
                 ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
                 for (let b = -3; b <= 3; b++) {
                     const bandY = py + (b / 4) * pr * 0.85;
@@ -1947,13 +1906,11 @@
                 }
                 ctx.restore();
 
-                // 3. Vẽ Hố Đen Gargantua 4K HDR & Đĩa Bồi Tụ Bẻ Cong Ánh Sáng
                 const bx = this.bhX + parallaxX * 0.35;
                 const by = this.bhY + parallaxY * 0.35;
                 const R = this.bhRadius;
                 const diskTilt = -0.26 + (this.smoothPointer.ny - 0.5) * 0.18;
 
-                // Hào quang thấu kính hấp dẫn (Gravitational Lensing Halo)
                 const lensGrad = ctx.createRadialGradient(bx, by, R * 0.9, bx, by, R * 3.4);
                 lensGrad.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
                 lensGrad.addColorStop(0.18, 'rgba(255, 244, 214, 0.26)');
@@ -1964,7 +1921,6 @@
                 ctx.arc(bx, by, R * 3.4, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Vòm sáng uốn cong phía trên và phía dưới chân trời sự kiện
                 ctx.save();
                 ctx.translate(bx, by);
                 ctx.rotate(diskTilt);
@@ -1984,13 +1940,11 @@
                 ctx.stroke();
                 ctx.restore();
 
-                // Chân trời sự kiện đen tuyệt đối (Event Horizon)
                 ctx.fillStyle = '#000000';
                 ctx.beginPath();
                 ctx.arc(bx, by, R * 0.98, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Vòng Photon trắng bạc sắc nét bao quanh lõi đen
                 ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
                 ctx.lineWidth = 2.4;
                 ctx.shadowColor = '#ffffff';
@@ -2000,7 +1954,6 @@
                 ctx.stroke();
                 ctx.shadowBlur = 0;
 
-                // Đĩa bồi tụ plasma xoáy phía trước
                 ctx.save();
                 ctx.translate(bx, by);
                 ctx.rotate(diskTilt);
@@ -2023,7 +1976,6 @@
                     ctx.stroke();
                 }
 
-                // Các hạt plasma sáng quay quanh đĩa bồi tụ
                 for (let i = 0; i < this.plasmaParticles.length; i++) {
                     const p = this.plasmaParticles[i];
                     p.angle += p.speed * dt * (1 + this.diskVelocity * 65);
@@ -2032,7 +1984,6 @@
                     const x = Math.cos(p.angle + this.diskAngle) * rx;
                     const y = Math.sin(p.angle + this.diskAngle) * ry;
 
-                    // Ẩn hạt đi ra sau lõi hố đen
                     if (y < 0 && Math.hypot(x, y) < R * 0.96) continue;
 
                     const doppler = x < 0 ? 1.0 : 0.62;
@@ -2043,7 +1994,6 @@
                 }
                 ctx.restore();
 
-                // 4. Hiệu ứng điểm kỳ dị hấp dẫn khi nhấn giữ màn hình
                 if (this.holdPower > 0.01) {
                     const vr = 22 + this.holdPower * 64;
                     const vGrad = ctx.createRadialGradient(this.pointer.x, this.pointer.y, 2, this.pointer.x, this.pointer.y, vr);
@@ -2056,7 +2006,6 @@
                     ctx.fill();
                 }
 
-                // 5. Vẽ sóng xung kích mở rộng khi chạm
                 for (let i = this.shockwaves.length - 1; i >= 0; i--) {
                     const sw = this.shockwaves[i];
                     sw.radius += 5.5 * dt;
@@ -2072,7 +2021,6 @@
                     ctx.stroke();
                 }
 
-                // 6. Vẽ hạt bụi sao lấp lánh khi chạm
                 for (let i = this.touchBursts.length - 1; i >= 0; i--) {
                     const tb = this.touchBursts[i];
                     tb.x += tb.vx * dt;
@@ -2204,6 +2152,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             const gargantuaCanvas = document.getElementById('gargantua-hdr-canvas');
             const sparksCanvas = document.getElementById('profile-border-sparks');
+            const shatteredGlassCanvas = document.getElementById('shattered-glass-canvas');
             const gestureGlow = document.getElementById('gesture-specular-glow');
             const welcomeIntroGate = document.getElementById('welcome-intro-gate');
             const btnIntroStart = document.getElementById('btn-intro-start');
@@ -2211,8 +2160,11 @@
             const btnMenuToggle = document.getElementById('btn-menu-toggle');
             const btnAk47ManualFire = document.getElementById('btn-ak47-manual-fire');
             const btnMusicBox = document.getElementById('btn-music-box');
-            const btnLoadMedia = document.getElementById('btn-load-media');
-            const mediaFilePicker = document.getElementById('media-file-picker');
+            const btnLoadMp3 = document.getElementById('btn-load-mp3');
+            const btnDrawerImportMp3 = document.getElementById('btn-drawer-import-mp3');
+            const drawerMp3Dropzone = document.getElementById('drawer-mp3-dropzone');
+            const drawerMp3Name = document.getElementById('drawer-mp3-name');
+            const mp3FilePicker = document.getElementById('mp3-file-picker');
             const musicStatusBadge = document.getElementById('music-status-badge');
             const musicTrackTitle = document.getElementById('music-track-title');
             const sidebarDrawer = document.getElementById('profile-sidebar-drawer');
@@ -2221,15 +2173,17 @@
             const profileSheen = document.getElementById('profile-sheen');
             const appItems = document.querySelectorAll('.direct-app-item');
             const copyToast = document.getElementById('copy-toast');
+            const btnCopyPhone = document.getElementById('btn-copy-phone');
 
             const universe = new GargantuaInfiniteFpsEngine(gargantuaCanvas);
             const borderSparks = new ProfileBorderSparkles(sparksCanvas);
-            const manualAk47 = new ManualAk47GlassController(document.getElementById('shattered-glass-canvas'));
+            const manualAk47 = new ManualAk47GlassController(shatteredGlassCanvas);
 
             let isMenuOpen = false;
             let toastTimeout = null;
 
             function showToastMsg(text) {
+                if (!copyToast) return;
                 copyToast.textContent = text;
                 copyToast.style.opacity = '1';
                 copyToast.style.transform = 'translate(-50%, 0)';
@@ -2242,10 +2196,19 @@
 
             function syncMusicBoxUi(playing) {
                 btnMusicBox.classList.toggle('playing', playing);
-                musicStatusBadge.textContent = playing ? 'ON' : 'OFF';
-                musicStatusBadge.className = playing
-                    ? 'px-1.5 py-0.2 rounded text-[9px] font-black tracking-wider uppercase bg-white text-black'
-                    : 'px-1.5 py-0.2 rounded text-[9px] font-black tracking-wider uppercase bg-white/15 text-white/70';
+                if (playing) {
+                    musicStatusBadge.textContent = 'AUTO 24/24';
+                    musicStatusBadge.className = 'px-1.5 py-0.2 rounded text-[9px] font-black tracking-wider uppercase bg-white text-black';
+                } else {
+                    musicStatusBadge.textContent = audioController.auto247Enabled ? 'AUTO 24/24' : 'OFF';
+                    musicStatusBadge.className = 'px-1.5 py-0.2 rounded text-[9px] font-black tracking-wider uppercase bg-white/15 text-white/75';
+                }
+            }
+
+            function notifyMissingLocalMp3() {
+                const hint = 'Chạm .MP3 để nạp file gốc trên máy';
+                musicTrackTitle.textContent = hint;
+                if (drawerMp3Name) drawerMp3Name.textContent = hint;
             }
 
             function dismissWelcomeGate() {
@@ -2256,12 +2219,21 @@
                 }, 480);
             }
 
+            // Tự động thử mở nhạc ngay khi tải trang & mở khóa ngay khi chạm bất kỳ đâu
+            audioController.startMusic247(syncMusicBoxUi, notifyMissingLocalMp3);
+            window.addEventListener('pointerdown', () => {
+                if (audioController.auto247Enabled && !audioController.isMusicPlaying) {
+                    audioController.startMusic247(syncMusicBoxUi, notifyMissingLocalMp3);
+                }
+            }, { passive: true });
+
             btnIntroStart.addEventListener('click', (e) => {
                 e.stopPropagation();
                 dismissWelcomeGate();
+                audioController.startMusic247(syncMusicBoxUi, notifyMissingLocalMp3);
                 manualAk47.triggerManualBurst(() => {
-                    if (!audioController.isMusicPlaying) {
-                        audioController.startMusic247(syncMusicBoxUi);
+                    if (audioController.auto247Enabled && !audioController.isMusicPlaying) {
+                        audioController.startMusic247(syncMusicBoxUi, notifyMissingLocalMp3);
                     }
                 });
             });
@@ -2269,7 +2241,7 @@
             btnIntroSkip.addEventListener('click', (e) => {
                 e.stopPropagation();
                 dismissWelcomeGate();
-                audioController.startMusic247(syncMusicBoxUi);
+                audioController.startMusic247(syncMusicBoxUi, notifyMissingLocalMp3);
             });
 
             btnAk47ManualFire.addEventListener('click', (e) => {
@@ -2294,33 +2266,66 @@
                 manualAk47.triggerManualBurst();
             });
 
+            function handleImportMp3File(file) {
+                if (!file) return;
+                audioController.loadCustomMp3File(file, (name) => {
+                    musicTrackTitle.textContent = name;
+                    if (drawerMp3Name) drawerMp3Name.textContent = name;
+                    showToastMsg(`AUTO 24/24: ${name}`);
+                });
+            }
+
             btnMusicBox.addEventListener('click', (e) => {
-                if (e.target && e.target.closest('#btn-load-media')) return;
+                if (e.target && e.target.closest('#btn-load-mp3')) return;
                 e.stopPropagation();
-                audioController.toggleMusic247(syncMusicBoxUi);
-                showToastMsg(audioController.isMusicPlaying ? 'MUSIC: Đang phát nhạc Remix 24/7' : 'MUSIC: Đã tạm dừng nhạc');
+                audioController.toggleMusic247(syncMusicBoxUi, notifyMissingLocalMp3);
+                if (audioController.isMusicPlaying) {
+                    showToastMsg('MUSIC: AUTO 24/24 đang phát');
+                } else if (!audioController.auto247Enabled) {
+                    showToastMsg('MUSIC: Đã tắt AUTO 24/24');
+                }
             });
 
             btnMusicBox.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    audioController.toggleMusic247(syncMusicBoxUi);
+                    audioController.toggleMusic247(syncMusicBoxUi, notifyMissingLocalMp3);
                 }
             });
 
-            btnLoadMedia.addEventListener('click', (e) => {
+            btnLoadMp3.addEventListener('click', (e) => {
                 e.stopPropagation();
-                mediaFilePicker.click();
+                mp3FilePicker.click();
             });
 
-            mediaFilePicker.addEventListener('change', (e) => {
+            if (btnDrawerImportMp3) {
+                btnDrawerImportMp3.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    mp3FilePicker.click();
+                });
+            }
+
+            mp3FilePicker.addEventListener('change', (e) => {
                 const file = e.target.files && e.target.files[0];
-                if (file) {
-                    audioController.loadCustomMediaFile(file, (name) => {
-                        musicTrackTitle.textContent = name;
-                        showToastMsg(`Đã nạp nhạc: ${name}`);
-                    });
-                }
+                handleImportMp3File(file);
+                e.target.value = '';
+            });
+
+            [btnMusicBox, drawerMp3Dropzone].forEach((zone) => {
+                if (!zone) return;
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    zone.classList.add('ring-2', 'ring-white');
+                });
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('ring-2', 'ring-white');
+                });
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('ring-2', 'ring-white');
+                    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+                    handleImportMp3File(file);
+                });
             });
 
             function setMenuOpen(open) {
@@ -2507,7 +2512,7 @@
                 borderSparks.resize();
             });
 
-            document.getElementById('btn-copy-phone').addEventListener('click', (e) => {
+            btnCopyPhone.addEventListener('click', (e) => {
                 e.stopPropagation();
                 const tempInput = document.createElement('input');
                 tempInput.value = '0901894517';
